@@ -6,18 +6,18 @@
 }
 
 :root {
-  --bs-bg-body: light-dark(#faf3ee, #161b26);
-  --bs-fg-body: light-dark(#2b2a33, #f3ece8);
-  --bs-border-color: light-dark(#e6d3c8, #34405a);
-  --bs-primary-bg: light-dark(#1e3765, #f4b8b0);
-  --bs-primary-contrast: light-dark(#ffffff, #1a1414);
-  --bs-primary-border: light-dark(#e8a49c, #f4b8b0);
-  --bs-secondary-bg-subtle: light-dark(#f0e0d6, #2a3142);
-  --bs-secondary-fg: light-dark(#4a3a35, #e9dcd5);
-  --utm-card-bg: light-dark(#fffaf7, #1f2533);
-  --utm-pill-bg: light-dark(#f7dcd9, #3d2c30);
-  --utm-pill-fg: light-dark(#7d3d38, #f8d3ce);
-  --utm-accent: light-dark(#1e3765, #f4b8b0);
+  --bs-bg-body: light-dark(linen, black);
+  --bs-fg-body: light-dark(darkslategray, linen);
+  --bs-border-color: light-dark(wheat, darkslateblue);
+  --bs-primary-bg: light-dark(midnightblue, pink);
+  --bs-primary-contrast: light-dark(white, black);
+  --bs-primary-border: light-dark(rosybrown, lightpink);
+  --bs-secondary-bg-subtle: light-dark(bisque, midnightblue);
+  --bs-secondary-fg: light-dark(saddlebrown, linen);
+  --utm-card-bg: light-dark(seashell, black);
+  --utm-pill-bg: light-dark(mistyrose, rosybrown);
+  --utm-pill-fg: light-dark(brown, black);
+  --utm-accent: light-dark(midnightblue, pink);
 }
 
 #pageTitle {
@@ -27,7 +27,7 @@
 
 .card {
   --bs-card-bg: var(--utm-card-bg);
-  box-shadow: 0 4px 14px rgb(30 55 101 / 0.08);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.08);
 }
 
 .category-pill {

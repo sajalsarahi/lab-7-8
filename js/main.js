@@ -1,21 +1,81 @@
-// Lab 7 &8: Campus Cafe page (index.html). Test after each step.
-// If you use an AI tool, describe how you used it in a comment here.
 
-// PART B: CHANGE THE PAGE
-// - Set the h1 (#pageTitle) text to a title of your choice.
-// - Hide note button (#noteBtn): toggle the class d-none on #note,
-//   change the button text between "Hide note" and "Show note",
-//   and update aria-expanded.
-// - Dark mode button (#themeBtn): switch data-bs-theme on <html>
-//   between "light" and "dark", change its text, and update aria-pressed.
+const pageTitle = document.querySelector("#pageTitle");
+const note = document.querySelector("#note");
+const noteBtn = document.querySelector("#noteBtn");
+const themeBtn = document.querySelector("#themeBtn");
+const html = document.documentElement;
+const tourList = document.querySelector("#tourList");
+const savedCount = document.querySelector("#savedCount");
+const count = document.querySelector("#count");
 
-// PART C: CARDS FROM THE ARRAY
-// - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
-// - cardHTML(item): returns the HTML for one card
-//   (col-12 md:col-6 lg:col-4, card h-100, card-body).
-//   It shows title, category, priceLabel(price) and a Save button with
-//   class "save-btn", a data-id, and aria-pressed="false".
-// - Draw the cards into #tourList with map and join.
-// - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
-//   #savedCount always shows how many items are saved.
+pageTitle.textContent = "Campus Bites";
 
+
+noteBtn.addEventListener("click", function () {
+  const isHidden = note.classList.toggle("d-none");
+  noteBtn.textContent = isHidden ? "Show note" : "Hide note";
+  noteBtn.setAttribute("aria-expanded", String(!isHidden));
+});
+
+
+themeBtn.addEventListener("click", function () {
+  const isDark = html.getAttribute("data-bs-theme") === "dark";
+  const newTheme = isDark ? "light" : "dark";
+  html.setAttribute("data-bs-theme", newTheme);
+  themeBtn.textContent = newTheme === "dark" ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", String(newTheme === "dark"));
+});
+
+
+function priceLabel(price) {
+  if (price === 0) {
+    return "Free";
+  } else if (price < 5) {
+    return "Under $5";
+  } else {
+    return "$" + price;
+  }
+}
+
+
+function cardHTML(item) {
+  return `
+    <div class="col-12 md:col-6 lg:col-4">
+      <article class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h2 class="h5 mb-0" id="item-title-${item.id}">${item.title}</h2>
+          <p class="place mb-1">${item.place}</p>
+          <p class="mb-1"><span class="category-pill">${item.category}</span></p>
+          <p class="price">${priceLabel(item.price)}</p>
+          <button type="button" class="btn-solid theme-primary save-btn mt-auto"
+            data-id="${item.id}" aria-pressed="false"
+            aria-describedby="item-title-${item.id}">Save</button>
+        </div>
+      </article>
+    </div>`;
+}
+
+
+function renderCards() {
+  tourList.innerHTML = items.map(cardHTML).join("");
+  count.textContent = `${items.length} items on the menu`;
+}
+
+function updateSavedCount() {
+  const saved = tourList.querySelectorAll('.save-btn[aria-pressed="true"]').length;
+  savedCount.textContent = saved;
+}
+
+tourList.addEventListener("click", function (event) {
+  const button = event.target.closest(".save-btn");
+  if (!button) return;
+
+  const card = button.closest(".card");
+  const isSaved = card.classList.toggle("is-saved");
+  button.textContent = isSaved ? "Saved" : "Save";
+  button.setAttribute("aria-pressed", String(isSaved));
+  updateSavedCount();
+});
+
+renderCards();
+updateSavedCount();

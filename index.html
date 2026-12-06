@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Cafe Menu</title>
+  <title>Campus Bites</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
-  <!-- defer runs your scripts after the page is ready. data.js must come before main.js -->
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
 
   <header class="container my-4 d-flex justify-content-between align-items-center">
-    <h1 id="pageTitle">Campus Cafe Menu</h1>
+    <h1 id="pageTitle">Campus Bites</h1>
     <div class="d-flex gap-2">
       <a href="index.html" class="btn-subtle theme-secondary">Home</a>
       <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
@@ -23,10 +22,9 @@
 
   <main class="container">
 
-    <p id="note">Welcome to the Campus Cafe. Save your favourite items.</p>
+    <p id="note">Where to eat on campus at UTM. Save the stuff you like.</p>
     <button type="button" id="noteBtn" class="btn-subtle theme-secondary" aria-controls="note" aria-expanded="true">Hide note</button>
 
-    <!-- The questions for Search/filter is Removed from instructions , but the search and filter exists, no need to do anything -->
     <div class="my-4">
       <label for="searchBox" class="form-label">Search</label>
       <input type="search" id="searchBox" class="form-control" placeholder="Type to search">
@@ -42,13 +40,12 @@
     <p id="count" role="status" aria-live="polite"></p>
     <p>Saved: <span id="savedCount">0</span></p>
 
-    <!-- JavaScript draws the cards here. Leave this container empty. -->
     <div class="row g-4" id="tourList"></div>
 
   </main>
 
   <footer class="container my-5">
-    <p>CCT360 Lab 7</p>
+    <p>Saja Alsarahin - CCT360 Lab 7&8</p>
   </footer>
 
 </body>

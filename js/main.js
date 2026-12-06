@@ -10,14 +10,14 @@ const count = document.querySelector("#count");
 
 pageTitle.textContent = "Campus Bites";
 
-
+// hides the note or shows it again + changes the button text
 noteBtn.addEventListener("click", function () {
   const isHidden = note.classList.toggle("d-none");
   noteBtn.textContent = isHidden ? "Show note" : "Hide note";
   noteBtn.setAttribute("aria-expanded", String(!isHidden));
 });
 
-
+// switches the page from light to dark and back
 themeBtn.addEventListener("click", function () {
   const isDark = html.getAttribute("data-bs-theme") === "dark";
   const newTheme = isDark ? "light" : "dark";
@@ -26,7 +26,7 @@ themeBtn.addEventListener("click", function () {
   themeBtn.setAttribute("aria-pressed", String(newTheme === "dark"));
 });
 
-
+// shows Free, Under $5, or the actual price
 function priceLabel(price) {
   if (price === 0) {
     return "Free";
@@ -37,7 +37,7 @@ function priceLabel(price) {
   }
 }
 
-
+// makes the HTML for one food card
 function cardHTML(item) {
   return `
     <div class="col-12 md:col-6 lg:col-4">
@@ -55,17 +55,19 @@ function cardHTML(item) {
     </div>`;
 }
 
-
+// puts all the cards on the page using map and join
 function renderCards() {
   tourList.innerHTML = items.map(cardHTML).join("");
   count.textContent = `${items.length} items on the menu`;
 }
 
+// counts how many things are saved
 function updateSavedCount() {
   const saved = tourList.querySelectorAll('.save-btn[aria-pressed="true"]').length;
   savedCount.textContent = saved;
 }
 
+// one listener for all the Save buttons
 tourList.addEventListener("click", function (event) {
   const button = event.target.closest(".save-btn");
   if (!button) return;

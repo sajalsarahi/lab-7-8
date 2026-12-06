@@ -1,3 +1,5 @@
+
+// adds one line to the page
 const items = [
   { id: 1, title: "Iced Capp", place: "Tim Hortons", category: "Drinks", price: 4 },
   { id: 2, title: "Caramel Macchiato", place: "Starbucks", category: "Drinks", price: 6 },

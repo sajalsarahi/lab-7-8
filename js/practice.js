@@ -1,6 +1,7 @@
+
 const results = document.querySelector("#results");
 
-
+// adds one line to the page
 function show(text) {
   const li = document.createElement("li");
   li.textContent = text;
@@ -8,7 +9,7 @@ function show(text) {
 }
 
 // Task 1: Variables
-const myName = "YourName";
+const myName = "Saja Alsarahin";
 const myCity = "Mississauga";
 let visits = 0;
 visits = visits + 1;
